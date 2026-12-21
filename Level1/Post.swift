@@ -5,10 +5,8 @@
 //  Created by Gorobets Oleg on 17.12.2026.
 //
 
-import UIKit
-
 struct Post {
-    let postTitle: String
-    let postDescription: String
-    let postImage: String
+    var title: String
+    var description: String
+    var image: String
 }

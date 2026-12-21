@@ -5,33 +5,33 @@
 //  Created by Gorobets Oleg on 18.12.2026.
 //
 import UIKit
-
+/// Data Storage for an array of posts
 enum ContentStorage {
     static let content: [Post] = [
         Post(
-            postTitle: "The sun tree post",
-            postDescription: "Beautiful tree in the middle of a field covered with grass with the tree line in the background",
-            postImage: "1"
+            title: "The sun tree post",
+            description: "Beautiful tree in the middle of a field covered with grass with the tree line in the background",
+            image: "1"
         ),
         Post(
-            postTitle: "Anime Naruto",
-            postDescription: "Uchiha Sasuke",
-            postImage: "2"
+            title: "Anime Naruto",
+            description: "Uchiha Sasuke",
+            image: "2"
         ),
         Post(
-            postTitle: "Anime Slime",
-            postDescription: "Rimuru Tempest",
-            postImage: "3"
+            title: "Anime Slime",
+            description: "Rimuru Tempest",
+            image: "3"
         ),
         Post(
-            postTitle: "Business",
-            postDescription: "Discord channel",
-            postImage: "4"
+            title: "Business",
+            description: "Discord channel",
+            image: "4"
         ),
         Post(
-            postTitle: "Star Wars",
-            postDescription: "New hero",
-            postImage: "5"
+            title: "Star Wars",
+            description: "New hero",
+            image: "5"
         )
     ]
 }
