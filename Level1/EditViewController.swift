@@ -7,13 +7,12 @@
 
 import UIKit
 
+protocol UpdatePost {
+    func update(post: Post)
+}
+
 class EditViewController: UIViewController {
-    /// Variable for current post on edit button press
-    public var post: Post?
-    
-    ///  Use Closures / Callbacks
-    public var completionHandler: ((Post)-> Void)?
-    
+        
     @IBOutlet weak var postImage: UIImageView!
     
     @IBOutlet weak var postTitle: UITextView!
@@ -21,6 +20,12 @@ class EditViewController: UIViewController {
     @IBOutlet weak var postDescription: UITextView!
     
     @IBOutlet weak var savePostButton: UIButton!
+    
+    /// Variable for current post on edit button press
+    public var post: Post!
+    ///Delegate Communication Pattern
+    var update: UpdatePost!
+    
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -31,12 +36,12 @@ class EditViewController: UIViewController {
     }
     
     /// Action to save the updated post.
-    ///  Use Closures / Callbacks
+    ///  Delegate Communication Pattern
     @IBAction func onSaveButton(_ sender: Any) {
         var updatedPost = post
         updatedPost?.title = postTitle.text
         updatedPost?.description = postDescription.text
-        completionHandler!(updatedPost!)
+        update.update(post: updatedPost!)
         navigationController?.popViewController(animated: true)
     }
     

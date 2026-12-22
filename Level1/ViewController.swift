@@ -55,15 +55,12 @@ class ViewController: UIViewController {
     }
     
     /// Action to edit the current post.
-    ///  Use Closures / Callbacks
+    ///  Delegate Communication Pattern
     @IBAction func onEditButton(_ sender: Any) {
         backPostButton.backButtonTitle = postTitle.text
         let vc = storyboard?.instantiateViewController(identifier: "editVC") as! EditViewController
         vc.post = posts[postPointer]
-        vc.completionHandler = { updatedPost in
-            self.posts[self.postPointer] = updatedPost
-            self.showPostContent()
-        }
+        vc.update = self
         navigationController?.pushViewController(vc, animated: true)
     }
     
@@ -91,3 +88,9 @@ class ViewController: UIViewController {
     }
 }
 
+extension ViewController: UpdatePost {
+    func update(post: Post) {
+        self.posts[self.postPointer] = post
+        self.showPostContent()
+    }
+}
