@@ -55,12 +55,12 @@ class ViewController: UIViewController {
     }
     
     /// Action to edit the current post.
-    ///  Delegate Communication Pattern
+    /// Delegate Communication Pattern
     @IBAction func onEditButton(_ sender: Any) {
         backPostButton.backButtonTitle = postTitle.text
         let vc = storyboard?.instantiateViewController(identifier: "editVC") as! EditViewController
         vc.post = posts[postPointer]
-        vc.update = self
+        vc.delegate = self
         navigationController?.pushViewController(vc, animated: true)
     }
     
@@ -88,9 +88,10 @@ class ViewController: UIViewController {
     }
 }
 
-extension ViewController: UpdatePost {
-    func update(post: Post) {
-        self.posts[self.postPointer] = post
+extension ViewController: UpdateDelegete {
+    func updatePost(updatedPostTitle: String, updatedPostDescription: String) {
+        self.posts[self.postPointer].title = updatedPostTitle
+        self.posts[self.postPointer].description = updatedPostDescription
         self.showPostContent()
     }
 }

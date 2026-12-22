@@ -7,8 +7,8 @@
 
 import UIKit
 
-protocol UpdatePost {
-    func update(post: Post)
+protocol UpdateDelegete {
+    func updatePost(updatedPostTitle: String, updatedPostDescription: String)
 }
 
 class EditViewController: UIViewController {
@@ -23,8 +23,8 @@ class EditViewController: UIViewController {
     
     /// Variable for current post on edit button press
     public var post: Post!
-    ///Delegate Communication Pattern
-    var update: UpdatePost!
+    /// Delegate Communication Pattern
+    var delegate: UpdateDelegete!
     
     
     override func viewDidLoad() {
@@ -36,12 +36,9 @@ class EditViewController: UIViewController {
     }
     
     /// Action to save the updated post.
-    ///  Delegate Communication Pattern
+    /// Delegate Communication Pattern
     @IBAction func onSaveButton(_ sender: Any) {
-        var updatedPost = post
-        updatedPost?.title = postTitle.text
-        updatedPost?.description = postDescription.text
-        update.update(post: updatedPost!)
+        delegate.updatePost(updatedPostTitle: postTitle.text, updatedPostDescription: postDescription.text)
         navigationController?.popViewController(animated: true)
     }
     
